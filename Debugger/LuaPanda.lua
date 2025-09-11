@@ -1038,6 +1038,14 @@ function this.sendMsg( sendTab )
     end
 end
 
+function this.getBkSuffix(str)
+    -- 模式说明：
+    -- %.: 匹配第一个小数点（转义处理）
+    -- (.*): 捕获小数点后所有内容（包括后续的点和字符）支持类似.lua.txt这种后缀
+    -- $: 锚定到字符串结尾
+    return str:match("%.(.*)$") or ""
+end
+
 -- 处理 收到的消息
 -- @dataStr 接收的消息json
 function this.dataProcess( dataStr )
@@ -1096,6 +1104,14 @@ function this.dataProcess( dataStr )
         fakeBreakPointCache = {}
         local bkPath = dataTable.info.path;
         bkPath = this.genUnifiedPath(bkPath);
+
+        -- 断点所在的脚本文件的后缀名
+        local bkSuffix = this.getBkSuffix(bkPath)
+        if bkSuffix ~= "" and bkSuffix ~= luaFileExtension then
+            this.printToVSCode("[Warn] 断点所在的脚本文件与用户设置的luaFileExtension不一致!自动将luaFileExtension设为"..bkSuffix,1);
+            luaFileExtension = bkSuffix;
+        end
+
         if testBreakpointFlag then
             recordBreakPointPath = bkPath;
         end
