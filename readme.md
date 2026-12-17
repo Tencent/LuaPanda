@@ -112,3 +112,8 @@ LuaPanda 是一个基于 VS Code 的 lua 代码工具，设计目标是简单易
 
 如有问题可以先参阅 [文档](./Docs)， 可以使用 [issues](https://github.com/Tencent/LuaPanda/issues) ，我会关注和回复。
 
+
+## See also
+
+[Lua Virtualizer](https://www.pelock.com/products/lua-virtualizer) — commercial Lua/Luau virtualizer with GUI, CLI, and API.
+
